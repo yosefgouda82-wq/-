@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>لعبة تخمين الرقم</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #1e1e2f;
+      color: #fff;
+      display: flex;
+      justify-content: flex-start; /* العناصر تبدأ من فوق */
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .container {
+      width: 90%; /* علشان يناسب الموبايل */
+      max-width: 400px; /* أقصى عرض على الكمبيوتر */
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 18px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ff5722;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff784e;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 20px;
+    }
+
+    /* للموبايل */
+    @media (max-width: 600px) {
+      .container {
+        width: 95%;
+      }
+      input, button {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>لعبة تخمين الرقم 🎲</h1>
+    <p>اختر رقم من 1 إلى 100</p>
+    <input type="number" id="guess">
+    <button onclick="checkGuess()">جرب</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+      let userGuess = document.getElementById("guess").value;
+      let message = document.getElementById("message");
+
+      if(userGuess == secretNumber) {
+        message.innerHTML = "🎉 مبروك! الرقم صحيح.";
+      } else if(userGuess > secretNumber) {
+        message.innerHTML = "📉 الرقم أصغر من تخمينك.";
+      } else {
+        message.innerHTML = "📈 الرقم أكبر من تخمينك.";
+      }
+    }
+  </script>
+</body>
+</html>
